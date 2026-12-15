@@ -26,7 +26,14 @@ def dang_ky(ma_lop, ma_sv):
 def xem_lop():
     for item in lop:
         so_sv = len(item["ds_sv"])
-        print(f"{item['ma']} - {item['ten']}: {so_sv}/{item['si_so']} SV")
+        tong_hp = so_sv * HOC_PHI
+        ds_hien_thi = ", ".join(item["ds_sv"]) if item["ds_sv"] else "Chưa có"
+        print(
+            f"{item['ma']} - {item['ten']} | "
+            f"Sĩ số: {so_sv}/{item['si_so']} | "
+            f"SV: {ds_hien_thi} | "
+            f"Học phí: {tong_hp:,}đ"
+        )
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
