@@ -36,8 +36,33 @@ def xem_lop():
         )
 
 
+def _tim_lop(ma_lop):
+    for item in lop:
+        if item["ma"] == ma_lop:
+            return item
+    return None
+
+
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
-    pass
+    if not ma_sv or not lop_cu or not lop_moi or lop_cu == lop_moi:
+        return False
+
+    class_cu = _tim_lop(lop_cu)
+    class_moi = _tim_lop(lop_moi)
+    if not class_cu or not class_moi:
+        return False
+
+    if ma_sv not in class_cu["ds_sv"]:
+        return False
+
+    da_day = len(class_moi["ds_sv"]) >= class_moi["si_so"]
+    da_co = ma_sv in class_moi["ds_sv"]
+    if da_day or da_co:
+        return False
+
+    class_cu["ds_sv"].remove(ma_sv)
+    class_moi["ds_sv"].append(ma_sv)
+    return True
 
 
 if __name__ == "__main__":
